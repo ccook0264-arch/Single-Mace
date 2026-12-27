@@ -8,6 +8,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,7 +31,7 @@ public final class SingleMace implements ModInitializer {
 				}));
 			dispatcher.register(Commands.literal("singlemace")
 				.then(Commands.literal("reset")
-					.requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+					.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 					.then(Commands.argument("player", EntityArgument.player())
 						.executes(context -> {
 							ServerPlayer target = EntityArgument.getPlayer(context, "player");
