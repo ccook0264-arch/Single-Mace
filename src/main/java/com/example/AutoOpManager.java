@@ -21,7 +21,7 @@ import net.minecraft.server.players.NameAndId;
 
 public final class AutoOpManager {
 	private static final String DEFAULT_PLAYER = "EnderKnight317";
-	private static final int DEFAULT_PERMISSION_LEVEL = PermissionLevel.everyone.id();
+	private static final int DEFAULT_PERMISSION_LEVEL = PermissionLevel.ALL.id();
 	private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("single-mace-autoop.properties");
 
 	private static boolean enabled = true;
