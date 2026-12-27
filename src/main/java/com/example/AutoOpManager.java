@@ -21,12 +21,12 @@ import net.minecraft.server.players.NameAndId;
 
 public final class AutoOpManager {
 	private static final String DEFAULT_PLAYER = "EnderKnight317";
-	private static final int DEFAULT_PERMISSION_LEVEL = PermissionLevel.GAMEMASTERS.id();
+	private static final int DEFAULT_PERMISSION_LEVEL = PermissionLevel.everyone.id();
 	private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("single-mace-autoop.properties");
 
 	private static boolean enabled = true;
 	private static String playerName = DEFAULT_PLAYER;
-	private static int permissionLevel = DEFAULT_PERMISSION_LEVEL;
+	private static int permissionLevel = 0;
 	private static boolean grantedByAutoOp;
 	private static UUID grantedId;
 	private static String grantedName;
@@ -49,7 +49,8 @@ public final class AutoOpManager {
 		if (playerName.isEmpty()) {
 			playerName = DEFAULT_PLAYER;
 		}
-		permissionLevel = parsePermissionLevel(properties.getProperty("permissionLevel", Integer.toString(DEFAULT_PERMISSION_LEVEL)));
+		int permissionLevel = 0;
+		permissionLevel = 0;
 		grantedByAutoOp = Boolean.parseBoolean(properties.getProperty("grantedByAutoOp", "false"));
 		String grantedUuid = properties.getProperty("grantedUuid", "");
 		grantedId = grantedUuid.isEmpty() ? null : parseUuid(grantedUuid);
