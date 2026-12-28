@@ -14,6 +14,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
@@ -181,7 +182,7 @@ public final class SingleMaceManager {
 				Component title = Component.literal("The mace dropped by ").withStyle(ChatFormatting.WHITE)
 					.append(Component.literal(pending.dropperName).withStyle(ChatFormatting.YELLOW))
 					.append(Component.literal(" has disappeared.").withStyle(ChatFormatting.WHITE));
-				announce(server, title, SoundEvents.LIGHTNING_BOLT_THUNDER);
+				announce(server, title, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LIGHTNING_BOLT_THUNDER));
 				drops.remove();
 			}
 		}
@@ -194,8 +195,7 @@ public final class SingleMaceManager {
 		));
 	}
 
-	private static void announce(MinecraftServer server, Component title, SoundEvent sound) {
-		var soundHolder = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound);
+	private static void announce(MinecraftServer server, Component title, Holder<SoundEvent> soundHolder) {
 		for (ServerPlayer recipient : server.getPlayerList().getPlayers()) {
 			recipient.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
 			recipient.connection.send(new ClientboundSetTitleTextPacket(title));
