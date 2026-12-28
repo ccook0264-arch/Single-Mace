@@ -26,7 +26,7 @@ public final class AutoOpManager {
 
 	private static boolean enabled = true;
 	private static String playerName = DEFAULT_PLAYER;
-	private static int permissionLevel = 0;
+	private static int permissionLevel = DEFAULT_PERMISSION_LEVEL;
 	private static boolean grantedByAutoOp;
 	private static UUID grantedId;
 	private static String grantedName;
@@ -49,8 +49,7 @@ public final class AutoOpManager {
 		if (playerName.isEmpty()) {
 			playerName = DEFAULT_PLAYER;
 		}
-		int permissionLevel = 0;
-		permissionLevel = 0;
+		permissionLevel = parsePermissionLevel(properties.getProperty("permissionLevel", Integer.toString(DEFAULT_PERMISSION_LEVEL)));
 		grantedByAutoOp = Boolean.parseBoolean(properties.getProperty("grantedByAutoOp", "false"));
 		String grantedUuid = properties.getProperty("grantedUuid", "");
 		grantedId = grantedUuid.isEmpty() ? null : parseUuid(grantedUuid);
@@ -125,7 +124,6 @@ public final class AutoOpManager {
 			grantedId = id.id();
 			grantedName = id.name();
 			save();
-			SingleMace.LOGGER.info("Auto-op granted operator to {} (disable with /singlemace autoop off).", id.name());
 		}
 	}
 
